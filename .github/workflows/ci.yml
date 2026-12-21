@@ -2,7 +2,7 @@ name: ci
 
 # CI ladder per the prioritization plan:
 #
-#   1. ruff + pytest on 3.10/3.11/3.12  ← done v0.6.3
+#   1. ruff + pytest on 3.11/3.12/3.13
 #   2. mypy on a strict allowlist       ← done v0.7.9 (this file)
 #   3. pyright / stricter type checks   (later)
 #
@@ -74,7 +74,7 @@ jobs:
       # Don't bail the whole matrix on a single python-version flake.
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
