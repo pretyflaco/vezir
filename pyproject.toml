@@ -12,7 +12,7 @@ readme = "README.md"
 # Cap at <3.14 so pip/pipx select 3.13 (or refuse with a clear message)
 # instead of a cryptic coincurve build error. Relax once coincurve ships
 # cp314 wheels.
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.14"
 license = {text = "MIT"}
 authors = [{name = "twentyone.ist"}]
 keywords = [
@@ -31,9 +31,9 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Operating System :: MacOS",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Multimedia :: Sound/Audio :: Speech",
     "Topic :: Office/Business",
 ]
@@ -166,7 +166,10 @@ server = [
     # mono diarization, and a tiny cluster holding a real sentence is no
     # longer folded into the dominant speaker.  vezir 0.29.1's needs_labeling
     # gate expects the latter (worker._is_tiny_speaker).
-    "millet-pipeline>=0.25.2",
+    # Raised to >= 0.26.0 (vezir 0.32.0): Tinfoil requires V3 attestation
+    # from 2027-01-16. millet 0.26.0 uses the V3 SDK's create_client API and
+    # requires Python 3.11+, so this release's Python floor rises with it.
+    "millet-pipeline>=0.26.0",
     # Pure-Python QR generation (~76 KB) for the device enrollment page.
     # See vezir/server/enroll.py.
     "segno>=1.5",

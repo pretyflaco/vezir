@@ -3,6 +3,23 @@
 Notable changes per release. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.32.0 — Tinfoil V3 dependency floor
+
+**Dependency floor:** requires `millet-pipeline>=0.26.0`, which migrates the
+default summary backend to Tinfoil's V3 attestation SDK before legacy
+attestation support ends on 2027-01-16. Summary requests, provenance and the
+millet subprocess boundary are unchanged.
+
+**Python floor:** Vezir now requires Python 3.11–3.13, matching millet's V3
+SDK requirement. Older clients remain protocol-compatible with this server.
+
+### Tests
+
+- Full suite: **1684 passed** on Python 3.12 against the millet 0.26.0 wheel,
+  with Ruff and all 16 strict-mypy allowlist modules clean.
+- Wheel/sdist builds and `twine check` pass; package metadata carries the new
+  Python and millet floors.
+
 ## 0.31.3 — voiceprint ASR-bias dependency floor
 
 **Dependency floor:** requires `millet-pipeline>=0.25.2`, which stops injecting
